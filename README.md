@@ -518,3 +518,7 @@ Use npm's supported trusted-publishing/provenance flow for CI when available. Ne
 ## License
 
 MIT. See [LICENSE](./LICENSE).
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).

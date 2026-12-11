@@ -8,3 +8,6 @@ examples/consumer/.next/
 examples/consumer/node_modules/
 examples/consumer/out/
 *.tsbuildinfo
+pnpm-lock.yaml
+pnpm-workspace.yaml
+*.tgz
