@@ -1,7 +1,7 @@
 {
   "name": "@0xzahed/devtoolguard",
-  "version": "1.0.3",
-  "description": "Client-side DevTools detection and anti-inspection security SDK for web applications",
+  "version": "1.0.4",
+  "description": "Browser DevTools detection and anti-inspection monitoring SDK for web apps. Multi-signal scoring, SSR-safe, TypeScript, zero dependencies.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -52,7 +52,8 @@
     "README.md",
     "LICENSE",
     "CHANGELOG.md",
-    "SECURITY.md"
+    "SECURITY.md",
+    "llms.txt"
   ],
   "sideEffects": false,
   "engines": {
@@ -60,12 +61,18 @@
   },
   "license": "MIT",
   "keywords": [
-    "security",
     "devtools",
+    "devtools-detect",
+    "detect-devtools",
+    "anti-inspection",
+    "security",
+    "browser-security",
     "monitoring",
+    "client-side",
+    "web-security",
+    "ssr",
     "typescript",
-    "browser",
-    "ssr"
+    "browser"
   ],
   "publishConfig": {
     "access": "public"

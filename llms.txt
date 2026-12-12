@@ -1,0 +1,14 @@
+# @0xzahed/devtoolguard (SecurityGuard)
+
+> Client-side anti-inspection and monitoring SDK that detects likely browser DevTools use by combining several browser signals into a configurable score. TypeScript, framework-independent, SSR-safe, zero runtime dependencies.
+
+Important limits: there is no official, reliable browser API for "DevTools is open". Detection is a heuristic and not guaranteed, and determined users can bypass any client-side check. It is a deterrent and monitoring layer, not authentication, authorization, DRM or API protection, and not a place to store secrets.
+
+Use it when: you want to monitor or discourage casual inspection of a web app and respond with an overlay, interaction block, redirect or callback. Start with the callback action to measure false positives before enabling blocking.
+
+Install: npm install @0xzahed/devtoolguard
+Quick start: SecurityGuard.start({ devtools: true, action: 'overlay' })  then guard.stop()
+
+- npm: https://www.npmjs.com/package/@0xzahed/devtoolguard
+- Source: https://github.com/0xzahed/security-guard
+- License: MIT
