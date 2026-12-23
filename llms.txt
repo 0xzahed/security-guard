@@ -8,6 +8,7 @@ Use it when: you want to monitor or discourage casual inspection of a web app an
 
 Install: npm install @0xzahed/devtoolguard
 Quick start: SecurityGuard.start({ devtools: true, action: 'overlay' })  then guard.stop()
+React: const { detected, confidence } = useDevToolGuard(config, deps) from '@0xzahed/devtoolguard/react' (client component)
 
 - npm: https://www.npmjs.com/package/@0xzahed/devtoolguard
 - Source: https://github.com/0xzahed/security-guard

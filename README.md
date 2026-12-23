@@ -297,7 +297,20 @@ Reporting behavior:
 
 ## React
 
-Use an isolated instance inside an effect; cleanup works with React Strict Mode's mount/unmount/remount behavior:
+```tsx
+'use client';
+
+import { useDevToolGuard } from '@0xzahed/devtoolguard/react';
+
+export function InspectionNotice() {
+  const { detected, confidence } = useDevToolGuard({ onDetected: event => console.info(event.confidence) });
+  return detected ? <p role="status">Inspection tools may be open ({confidence}%).</p> : null;
+}
+```
+
+The hook starts an isolated guard on mount and stops it on unmount, also in Strict Mode. Unlike `start()`, it shows and blocks nothing unless you pass an `action`. `onDetected` is always the latest function. Other options are read on mount; pass a dependency list as the second argument to restart with new ones: `useDevToolGuard({ sensitivity }, [sensitivity])`.
+
+Without the hook, use an isolated instance inside an effect:
 
 ```tsx
 import { useEffect } from 'react';
@@ -314,7 +327,7 @@ export function SecurityMonitor() {
 }
 ```
 
-Mount this once near your application root. No React runtime dependency is bundled in the SDK. For a framework-owned warning, update React state from the action callback and clear it using a `cleared` subscription; unsubscribe on unmount.
+Mount this once near your application root. React is an optional peer dependency, used only by the `/react` entry. For a framework-owned warning, update React state from the action callback and clear it using a `cleared` subscription; unsubscribe on unmount.
 
 ## Next.js (App Router)
 
@@ -367,7 +380,7 @@ onUnmounted(() => guard.stop());
 <template><slot /></template>
 ```
 
-In Angular, start after browser view initialization and call `stop()` in `ngOnDestroy`. Use `NgZone.runOutsideAngular()` for startup if your application patches timers, then explicitly re-enter the zone if your callback updates Angular state. No framework adapters or peer dependencies are required.
+In Angular, start after browser view initialization and call `stop()` in `ngOnDestroy`. Use `NgZone.runOutsideAngular()` for startup if your application patches timers, then explicitly re-enter the zone if your callback updates Angular state. No framework adapter is required.
 
 ## TypeScript
 
