@@ -1,4 +1,6 @@
-# SecurityGuard
+# DevToolGuard
+
+npm package `@0xzahed/devtoolguard`. In code the guard is called `SecurityGuard`; `DevToolGuard` is an alias for the same object.
 
 **Client-side anti-inspection and security monitoring for web applications.** TypeScript-first, framework-independent, SSR-safe, with zero runtime dependencies.
 
@@ -30,6 +32,21 @@ const guard = SecurityGuard.start({
 
 window.addEventListener('pagehide', () => guard.stop(), { once: true });
 ```
+
+### Choose what should count as detected
+
+**With the default settings, F12 with DevTools docked in the window is not reported.** A shortcut and a docked panel together score 35, and the default threshold is 60, so a timing signal has to coincide too. This keeps false alarms low. To detect the common case, lower the threshold:
+
+```ts
+SecurityGuard.start({ devtools: { threshold: 35 }, action: 'overlay' });
+```
+
+| You want | Setting | Detected when |
+| --- | --- | --- |
+| Few false alarms (default) | none | shortcut, docked panel and a timing delay coincide |
+| F12 with a docked panel | `devtools: { threshold: 35 }` | shortcut and docked panel within `signalTtl` (10 seconds) |
+
+In desktop Chrome with docked DevTools the second setting reported a detection a few seconds after F12, and nothing for F12 without a panel. About 10 seconds after the key press the shortcut no longer counts, so the guard reports `cleared` even if DevTools stay open. Raise `signalTtl` (up to 300,000) to keep it longer. DevTools in a separate window, or opened from the menu, are still not detected. A side panel or an unusually tall browser toolbar can look like a docked panel, so try it with a callback action first.
 
 For a plain unbundled site, copy **all** ESM files from `dist`, retaining their relative paths, into a public directory, then use `<script type="module">` and import from `/security-guard/index.js`. Bare npm imports need a bundler or import map. Do not copy only `index.js`: shared chunks are required.
 
@@ -509,6 +526,8 @@ Use npm's supported trusted-publishing/provenance flow for CI when available. Ne
 ## FAQ
 
 **Can this guarantee DevTools detection?** No. Browser APIs do not offer that capability, and client-side checks are bypassable.
+
+**I press F12 and nothing happens. Is it broken?** No, that is the default. See [Choose what should count as detected](#choose-what-should-count-as-detected).
 
 **Why does F12 not block immediately?** A shortcut is not proof. It contributes only interaction evidence and never cancels the key event. Two categories, sufficient weight and debounce are required.
 

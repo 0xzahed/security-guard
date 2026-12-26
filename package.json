@@ -1,6 +1,6 @@
 {
   "name": "@0xzahed/devtoolguard",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Browser DevTools detection and anti-inspection monitoring SDK for web apps. Multi-signal scoring, SSR-safe, TypeScript, zero dependencies.",
   "type": "module",
   "main": "./dist/index.cjs",

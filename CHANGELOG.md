@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.1 - 2026-12-26
+
+### Fixed
+- README: it now says that the default settings do not report F12 with docked DevTools, and which setting does (`devtools: { threshold: 35 }`). No code changes.
+
+### Added
+- Tests for both settings with the real detectors.
+
 ## 1.1.0 - 2026-12-23
 
 ### Added
