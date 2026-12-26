@@ -136,5 +136,8 @@
     "typescript-eslint": "8.46.1",
     "vite": "6.4.6",
     "vitest": "^4.0.0"
+  },
+  "overrides": {
+    "minimatch@^9": "^11.0.8"
   }
 }
